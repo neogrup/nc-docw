@@ -208,6 +208,16 @@
                 "assignTime": "0001-01-01T00:00:00Z"
             }
         },
+        "properties": [
+            {
+                "name": "AssignedEmployee",
+                "value": "DGC"
+            },
+            {
+                "name": "MailTicket",
+                "value": "marcel.miguel@neogrup.com"
+            }
+        ],
         "shopInfo": {
             "name": "Restaurante ' Granada PMIX",
             "shopId": "000000000000000000000000",

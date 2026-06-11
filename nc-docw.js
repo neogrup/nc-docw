@@ -478,12 +478,12 @@ class NcDocW extends mixinBehaviors([AppLocalizeBehavior], MixinDoc(PolymerEleme
                       <div class="line-content-customer-tax-identification-code">[[data.data.buyerParty.taxIdentification.code]]</div>
                     </div>
                   </template>
-                  <template is="dom-if" if="[[_lineHasValue(data.data.buyerParty.contact.email)]]">
+                  <template is="dom-if" if="[[_lineHasValue(mailCustomer)]]">
                     <div class="row-center">
                       <div>
                         <iron-icon icon="mail"></iron-icon>  
                       </div>
-                      <div class="line-content-customer-contact-email">[[data.data.buyerParty.contact.email]]</div>
+                      <div class="line-content-customer-contact-email">[[mailCustomer]]</div>
                     </div>
                   </template>
                   <template is="dom-if" if="[[_lineHasValue(data.data.buyerParty.contact.tel)]]">
@@ -794,7 +794,10 @@ class NcDocW extends mixinBehaviors([AppLocalizeBehavior], MixinDoc(PolymerEleme
       dataMarketplaceTypeList: {
         type: Object, 
       },
-      
+      mailCustomer: {
+        type: String,
+      },
+
     }
   }
 
@@ -1276,6 +1279,8 @@ class NcDocW extends mixinBehaviors([AppLocalizeBehavior], MixinDoc(PolymerEleme
       this.ticketPaymentShowTip = false;
     }
 
+    this.mailCustomer = this._mailDocCalc(this.data.data);
+
     if (this.showTicketInfoLog){
       this._getLog();
     }
@@ -1324,6 +1329,35 @@ class NcDocW extends mixinBehaviors([AppLocalizeBehavior], MixinDoc(PolymerEleme
   _getLog(){
     //this.$.getTicketLog.generateRequest();
     // TODO get log when clicked
+  }
+
+  _mailDocCalc(data){
+    let mailProperty = null;
+    if (data.properties){
+      mailProperty = data.properties.find(line =>
+        line.name == "MailTicket"
+      );
+    }
+
+    let contactEMail = '';
+    if ((data.buyerParty) && (data.buyerParty.contact) && (data.buyerParty.contact.email)) {
+      contactEMail = data.buyerParty.contact.email;
+    }
+    
+    if (mailProperty){
+      if (mailProperty.value) {
+        if (mailProperty.value.toLowerCase() != contactEMail.toLowerCase()) {
+          if (mailProperty.value != "") {
+            if (contactEMail == '') {
+                return mailProperty.value;
+            } else {
+              return contactEMail + ' [ ' + mailProperty.value + ' ]';
+            }
+          }
+        }
+      }
+    }
+    return contactEMail;
   }
 
 }

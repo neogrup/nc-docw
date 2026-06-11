@@ -29,7 +29,7 @@
             "name": "Contado",
             "loyalty": {},
             "taxIdentification": {},
-            "contact": {}
+            "contact": { "_email":"marcel.miguel@neogrup.com"}
         },
         "fiscal": {
             "type": "FS",
@@ -208,6 +208,16 @@
                 "assignTime": "0001-01-01T00:00:00Z"
             }
         },
+        "properties": [
+            {
+                "name": "AssignedEmployee",
+                "value": "DGC"
+            },
+            {
+                "name": "MailTicket",
+                "value": "marcel.miguel@gmail.com"
+            }
+        ],
         "shopInfo": {
             "name": "Restaurante ' Granada PMIX",
             "shopId": "000000000000000000000000",

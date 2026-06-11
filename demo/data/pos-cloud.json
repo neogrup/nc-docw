@@ -29,7 +29,7 @@
             "name": "Contado",
             "loyalty": {},
             "taxIdentification": {},
-            "contact": {}
+            "contact": { "_email":"marcel.miguel@neogrup.com"}
         },
         "fiscal": {
             "type": "FS",
@@ -215,7 +215,7 @@
             },
             {
                 "name": "MailTicket",
-                "value": "marcel.miguel@neogrup.com"
+                "value": "marcel.miguel@gmail.com"
             }
         ],
         "shopInfo": {

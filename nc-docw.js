@@ -1332,19 +1332,32 @@ class NcDocW extends mixinBehaviors([AppLocalizeBehavior], MixinDoc(PolymerEleme
   }
 
   _mailDocCalc(data){
+    let mailProperty = null;
     if (data.properties){
-      let mailProperty = data.properties.find(line =>
+      mailProperty = data.properties.find(line =>
         line.name == "MailTicket"
       );
-      if (mailProperty){
-        if (mailProperty.value.toLowerCase() != data.buyerParty.contact.email.toLowerCase()) {
+    }
+
+    let contactEMail = '';
+    if ((data.buyerParty) && (data.buyerParty.contact) && (data.buyerParty.contact.email)) {
+      contactEMail = data.buyerParty.contact.email;
+    }
+    
+    if (mailProperty){
+      if (mailProperty.value) {
+        if (mailProperty.value.toLowerCase() != contactEMail.toLowerCase()) {
           if (mailProperty.value != "") {
-            return data.data.buyerParty.contact.email + " (" + mailProperty.value + ")";
+            if (contactEMail == '') {
+                return mailProperty.value;
+            } else {
+              return contactEMail + ' [ ' + mailProperty.value + ' ]';
+            }
           }
         }
       }
     }
-    return data.data.buyerParty.contact.email;
+    return contactEMail;
   }
 
 }
